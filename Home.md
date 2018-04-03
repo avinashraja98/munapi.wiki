@@ -12,14 +12,12 @@ Used to fetch the current class schedule of the student from my.mun.ca
 
 * ### Method 
 
-    POST
+    GET
 
-* ### Data Params 
+* ### Authentication 
 
     #### Required:
-    `username=[string]`
-
-    `password=[string]`
+        Basic Auth Header -> MUN Username and Password
 
 * ### Success Response
 
@@ -27,13 +25,15 @@ Used to fetch the current class schedule of the student from my.mun.ca
     #### Content: { schedule : <student's current schedule> } -> TODO: Format response
 
 * ### Error Response
-
-    #### Code: 422 UNPROCESSABLE ENTRY 
-    #### Content: { error : "Invalid Login Data"} -> TODO
+    
+    + #### Code: 401 UNAUTHORIZED 
+      #### Content: { error: "No Login Details Sent!!!" }
+    + #### Code: 422 UNPROCESSABLE ENTRY 
+      #### Content: { error : "Invalid Login Data"} -> TODO
 
 * ### Sample Call
 
     ```
-     curl -d "username=myusername&password=mysecretpasswd" -H "Content-Type: application/x-www-form-urlencoded" -X POST http://localhost:3000/schedule
+     curl -u mymunusername:mymunsecretpassord http://localhost:3000/schedule
     ```
 
