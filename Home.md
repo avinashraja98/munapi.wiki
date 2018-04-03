@@ -34,6 +34,6 @@ Used to fetch the current class schedule of the student from my.mun.ca
 * ### Sample Call
 
     ```
-     curl -u mymunusername:mymunsecretpassord http://localhost:3000/schedule
+     curl -u mymunusername:mymunsecretpassword http://localhost:3000/schedule
     ```
 
